@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Geist Mono', 'SF Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #1f2226;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: #0a0b0e;
+    color: #f3f4f6;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  ::selection {
+    background-color: #e7e8ea;
+    color: #1f2226;
+  }
+
+  .dark ::selection {
+    background-color: #2b3240;
+    color: #f3f4f6;
+  }
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0a0b0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #e7e8ea;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #232731;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8bdc4;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #343a48;
+}
+
+/* Micro-animations and polish */
+.interactive-tap {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+.interactive-tap:active {
+  transform: scale(0.97);
+}
+
+/* Double-bezel outer card styling */
+.doppelrand-shell {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(247, 248, 250, 0.8) 100%);
+  border: 1px solid rgba(234, 236, 239, 0.85);
+  box-shadow: 0 4px 20px -2px rgba(31, 34, 38, 0.03), 0 1px 3px 0 rgba(31, 34, 38, 0.02);
+  transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.dark .doppelrand-shell {
+  background: linear-gradient(180deg, rgba(18, 21, 28, 0.95) 0%, rgba(13, 15, 20, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.4), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.doppelrand-core {
+  background: #ffffff;
+  border: 1px solid rgba(234, 236, 239, 0.7);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.dark .doppelrand-core {
+  background: #11141a;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.03);
+}
+
+/* Remove all accidental outline / focus borders on passive and structural containers */
+*:focus:not(:focus-visible) {
+  outline: none !important;
+  outline-color: transparent !important;
+}
+
+:root,
+html,
+body,
+#root,
+#app-preloader,
+main,
+section,
+canvas,
+svg {
+  outline: none !important;
+  outline-color: transparent !important;
+  outline-width: 0 !important;
+  outline-style: none !important;
+  outline-offset: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html:focus,
+html:focus-visible,
+body:focus,
+body:focus-visible,
+#root:focus,
+#root:focus-visible,
+#app-preloader:focus,
+#app-preloader:focus-visible,
+canvas:focus,
+canvas:focus-visible {
+  outline: none !important;
+  outline-color: transparent !important;
+  outline-width: 0 !important;
+  outline-style: none !important;
+  outline-offset: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Canvas base styling: prevent border, outline, and inline baseline shifts */
+canvas {
+  display: block;
+  outline: none !important;
+  border: none !important;
+}
+
+/* Reduced motion adjustments */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
